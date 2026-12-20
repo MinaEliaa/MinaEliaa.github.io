@@ -51,6 +51,14 @@
     const kick = () => { until = performance.now() + 800; if (!raf) raf = requestAnimationFrame(frame); };
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   }
+  /* ---------- Services: scale each illustration to its frame's width (designed at 280px) ---------- */
+  const svcIns = d.querySelectorAll('.svc-in');
+  if (svcIns.length) {
+    const fit = el => { const w = el.clientWidth; if (w) el.style.setProperty('--k', (w / 280).toFixed(4)); };
+    svcIns.forEach(fit);
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => fit(e.target))); svcIns.forEach(el => ro.observe(el)); }
+    else addEventListener('resize', () => svcIns.forEach(fit));
+  }
   /* ---------- Mobile menu (<810px): hamburger opens a sheet with LinkedIn, Behance, Start Project + the panel ---------- */
   const burger = nav && nav.querySelector('.burger'), sheet = d.getElementById('nav-sheet');
   if (burger && sheet) {
