@@ -163,11 +163,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ===== Services ===== */
 .services{padding:128px 20px}
 .services .h2{margin-top:12px}
-.svc-grid{margin:72px auto 0;width:648px;display:grid;grid-template-columns:312px 312px;gap:24px}
-.svc{position:relative;height:312px;padding:16px;border-radius:32px}
-.svc::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
-.svc-in{position:relative;height:280px;background:#fff;border-radius:24px;overflow:hidden;padding:24px}
-.svc h3{font-size:24px;line-height:33.6px;font-weight:600}
+.svc-grid{margin:72px auto 0;width:648px;display:grid;grid-template-columns:312px 312px;gap:48px 24px;list-style:none}
+.svc{position:relative;cursor:default}
+.svc-fr{position:relative;padding:16px;border-radius:32px}
+.svc-fr::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
+.svc-in{--k:1;--k:tan(atan2(100cqw,280px));position:relative;aspect-ratio:4/3;background:#fff;border-radius:24px;overflow:hidden;container-type:inline-size}
+.svc-in .ill{right:calc(16px*var(--k));transform:scale(var(--k));transform-origin:100% 100%}
+.svc h3{margin-top:16px;font-size:24px;line-height:33.6px;font-weight:600}
+.svc-pts{list-style:none;margin-top:8px;display:grid;gap:4px}
+.svc-pts li{position:relative;padding-left:20px;font-size:18px;line-height:30px;color:var(--ink-2)}
+.svc-pts li::before{content:"";position:absolute;left:0;top:12px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .chip-soon{display:inline-block;margin-top:10px;background:var(--bg);border-radius:500px;padding:6px 12px;font-size:20px;line-height:28px;font-weight:500}
 .ill{position:absolute;right:16px;bottom:0}
 .dev{position:absolute;background:#fff;box-shadow:0 0 0 2px var(--fill-line);border-radius:16.73px 16.73px 0 0;overflow:hidden}
@@ -398,11 +403,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .glass{width:240px;height:141px;margin:59px 0}
   .services{padding:40px 16px}
   .services .h2{margin-top:38px}
-  .svc-grid{width:auto;grid-template-columns:1fr;margin-top:58px}
-  .svc{border-radius:20px}
+  .svc-grid{width:auto;grid-template-columns:1fr;margin-top:58px;gap:40px}
+  .svc-fr{border-radius:20px}
   .svc .svc-in{border-radius:16px}
-  .svc.r32{border-radius:32px}
-  .svc.r32 .svc-in{border-radius:24px}
+  .svc-pts li{line-height:28px}
+  .svc-pts li::before{top:11px}
   .chip-soon{display:none}
   .projects{padding:40px 16px}
   .white{border-radius:20px}
