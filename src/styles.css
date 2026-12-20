@@ -174,9 +174,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .services .h2{margin-top:12px}
 .svc-grid{margin:72px auto 0;width:648px;display:grid;grid-template-columns:312px 312px;gap:48px 24px;list-style:none}
 .svc{position:relative;cursor:default}
-.svc-fr{position:relative;padding:16px;border-radius:32px}
+.svc-fr{position:relative;padding:16px;border-radius:32px;container-type:inline-size}
 .svc-fr::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
-.svc-in{--k:1;--k:tan(atan2(100cqw,280px));position:relative;aspect-ratio:4/3;background:#fff;border-radius:24px;overflow:hidden;container-type:inline-size}
+.svc-in{--k:1;--k:tan(atan2(100cqw - 32px,280px));position:relative;aspect-ratio:4/3;background:#fff;border-radius:24px;overflow:hidden}
 .svc-in .ill{right:calc(16px*var(--k));transform:scale(var(--k));transform-origin:100% 100%}
 .svc h3{margin-top:16px;font-size:24px;line-height:33.6px;font-weight:600}
 .svc-pts{list-style:none;margin-top:8px;display:grid;gap:4px}
@@ -322,7 +322,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .made b{font-weight:500;line-height:21px}
 .made .pic{position:relative;width:24px;height:24px;border-radius:4px;overflow:hidden}
 .made .pic img{width:24px;height:24px;object-fit:cover}
-.made .pic::after{content:"";position:absolute;inset:0;border:1px solid var(--ring);border-radius:4px}
+
 .f-nav{width:240px;padding-top:3px}
 .f-nav p{font-weight:500;line-height:21px}
 .f-nav ul{margin-top:19px;display:flex;flex-direction:column;gap:16px}
