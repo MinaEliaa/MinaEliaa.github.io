@@ -21,6 +21,36 @@
     d.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('more') && (!svEl || svEl.hidden)) setMore(false, true); });
     d.addEventListener('pointerdown', e => { if (nav.classList.contains('more') && !nav.contains(e.target) && (!svEl || svEl.hidden)) setMore(false); });
   }
+  /* ---------- Hero photo: on scroll it flies up into the navbar and replaces the logo as a square ---------- */
+  const me = d.querySelector('.hero-me');
+  if (nav && me) {
+    const burgerEl = nav.querySelector('.burger');
+    const logoEl = nav.querySelector('.logo');
+    const target = () => { const r = logoEl && logoEl.getBoundingClientRect(); return r && r.width ? r : null; };
+    const fly = me.cloneNode(true); fly.className = 'me-fly'; fly.setAttribute('aria-hidden', 'true');
+    fly.querySelectorAll('img').forEach(i => { i.alt = ''; i.removeAttribute('fetchpriority'); }); d.body.appendChild(fly);
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let until = 0, raf = 0;
+    const frame = () => {
+      raf = 0;
+      const D = innerWidth < 810 ? 200 : 240, p = Math.min(1, Math.max(0, scrollY / D));
+      if (rm.matches || p <= 0 || p >= 1) {
+        fly.style.display = 'none'; me.classList.toggle('away', p >= 1 && !rm.matches); nav.classList.toggle('has-me', p >= 1);
+      } else {
+        const a = me.getBoundingClientRect(), b = target();
+        if (!b) return;
+        const e = ease(p), w = a.width, size = w + (b.width - w) * e, k = size / w;
+        const x = a.left + (b.left - a.left) * e, y = a.top + (b.top - a.top) * e, rad = (w / 2 + (8 - w / 2) * e) / k;
+        fly.style.display = 'block'; fly.style.width = fly.style.height = w + 'px';
+        fly.style.transform = `translate(${x}px,${y}px) scale(${k})`; fly.style.borderRadius = rad + 'px';
+        fly.style.boxShadow = `0 0 0 ${(3 * (1 - e) / k).toFixed(2)}px #05e273`;
+        me.classList.add('away'); nav.classList.remove('has-me');
+      }
+      if (performance.now() < until) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { until = performance.now() + 800; if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
+  }
   /* ---------- Mobile menu (<810px): hamburger opens a sheet with LinkedIn, Behance, Start Project + the panel ---------- */
   const burger = nav && nav.querySelector('.burger'), sheet = d.getElementById('nav-sheet');
   if (burger && sheet) {

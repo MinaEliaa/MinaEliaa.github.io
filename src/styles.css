@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav.more .logo,.nav.menu .logo{display:none}
 .nav.more .nav-who,.nav.menu .nav-who{display:flex;align-items:center;gap:10px;flex:none;margin-right:4px;animation:nwIn .45s cubic-bezier(.22,1,.36,1) both}
 @keyframes nwIn{from{opacity:0;transform:translateX(-6px)}}
-.nav-who img{width:37px;height:37px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--ring)}
+.nav-who img{width:37px;height:37px;border-radius:8px;object-fit:cover;box-shadow:0 0 0 2px var(--ring)}
 .nw-t{display:flex;flex-direction:column;text-align:left}
 .nav-who small{font-size:12px;line-height:14px;color:var(--ink-2)}
 .nav-who b{font-family:var(--display);font-size:17px;line-height:21px;font-weight:600;color:var(--ink)}
@@ -95,6 +95,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ===== Hero ===== */
 .hero{padding:160px 16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .avatar{position:relative;width:68px;height:68px;border-radius:11px;overflow:hidden}
+.hero-me{position:relative;width:160px;height:160px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #05e273}
+.hero-me img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-me.away{visibility:hidden}
+.me-fly{position:fixed;left:0;top:0;z-index:60;overflow:hidden;background:#fff;pointer-events:none;transform-origin:0 0;will-change:transform,border-radius;display:none}
+.me-fly img{display:block;width:100%;height:100%;object-fit:cover}
+.logo::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff url(img/me-80.webp) center/cover;opacity:0;transition:opacity .2s ease}
+.nav.has-me .logo::before{opacity:1}
+.logo svg{position:relative}.nav.has-me .logo svg{opacity:0}
+
 .avatar img{width:68px;height:68px;object-fit:cover}
 .avatar::after{content:"";position:absolute;inset:0;border:2px solid #05e273;border-radius:11px}
 .hero-sub{margin-top:16px;max-width:800px;font-size:20px;line-height:30px}
@@ -371,7 +380,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .nav .ni.nav-arrow,.nav.compact .nav-arrow,.nav .nav-cta-wrap,.nav.compact .nav-cta-wrap,.nav.compact.open .nav-cta-wrap{display:none}
   .nav .nav-sp{flex:1}
   .nav-right-gap{width:4px}
-  .burger{display:flex;flex:none;margin-left:4px;width:37px;height:37px;border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:5.5px}
+  .hero-me{width:120px;height:120px}
+  .burger{position:relative;display:flex;flex:none;margin-left:4px;width:37px;height:37px;border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:5.5px}
   .burger i{display:block;width:26px;height:3px;border-radius:500px;background:var(--ink);transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease}
   .nav .nav-in .ni{transition:opacity .25s ease,visibility 0s}
   .nav.nav.menu .nav-in .ni.ni:not(.nav-cta-wrap){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s .2s}
