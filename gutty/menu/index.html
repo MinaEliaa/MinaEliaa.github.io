@@ -688,12 +688,24 @@ small.cur{font-family:var(--font)!important;font-size:max(.5em,10px)!important;f
 body.has-order #macbar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body.sheet-up #macbar{bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 
+/* Back to home */
+.mback{flex:none;width:48px;height:48px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s}
+.mback svg{width:22px;height:22px}
+.hero-top .mback{margin-inline-end:auto}
+.mback:hover{border-color:currentColor}
+
+[dir=rtl] .mback svg{transform:scaleX(-1)}
 /* ================= Desktop (≥1024px) ================= */
 #desk{display:none}
 @media (min-width:1024px){
   body.is-desk{background:#FFF4F2}
   body.is-desk .app,body.is-desk .navbar,body.is-desk .orderbar{display:none!important}
   body.is-desk #desk{display:block;max-width:1200px;margin:0 auto;padding:0 24px 120px;color:#1F1010}
+  .dk-start{justify-self:start;display:flex;align-items:center;gap:10px}
+.dk-back{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px 0 12px;border-radius:999px;border:1.5px solid #1F1010;background:#FCEEED;color:var(--red);font-weight:600;font-size:16px;text-decoration:none}
+.dk-back svg{width:20px;height:20px}
+.dk-back:hover{background:#fff}
+[dir=rtl] .mback svg,[dir=rtl] .dk-back svg{transform:scaleX(-1)}
   .dk-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 0;position:sticky;top:0;z-index:45;background:#FFF4F2;box-shadow:0 0 0 100vmax #FFF4F2;clip-path:inset(0 -100vmax)}
   .dk-lang{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 12px;border-radius:999px;border:1.5px solid #1F1010;background:#FCEEED;color:var(--red);font-weight:600;font-size:16px}
   .dk-lang svg{width:22px;height:22px;border-radius:50%}
@@ -790,6 +802,7 @@ body.sheet-up .fab{z-index:85;top:calc(60px + env(safe-area-inset-top,0px));bott
 <div class="app">
   <header class="navbar" id="navbar" aria-label="Gutty">
     <div class="hdr" style="flex:1">
+      <a class="mback" href="../" data-tl="backHome" aria-label="Back to Gutty home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
       <button class="appicon" id="toTop" data-tl="toTop"><span class="mk"><svg viewBox="0 0 807.8 139.8"><use href="#gutty"/></svg></span></button>
       <button class="locale"></button>
       <button class="cartbtn"><svg class="ic-line"><use href="#cart-line"/></svg><svg class="ic-fill"><use href="#cart-fill"/></svg><span class="count">0</span></button>
@@ -798,7 +811,7 @@ body.sheet-up .fab{z-index:85;top:calc(60px + env(safe-area-inset-top,0px));bott
 
   <main class="view page" id="home">
     <section class="hero" aria-label="Gutty">
-      <div class="hero-top"><button class="locale"></button> <button class="cartbtn"><svg class="ic-line"><use href="#cart-line"/></svg><svg class="ic-fill"><use href="#cart-fill"/></svg><span class="count">0</span></button></div>
+      <div class="hero-top"><a class="mback" href="../" data-tl="backHome" aria-label="Back to Gutty home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><button class="locale"></button> <button class="cartbtn"><svg class="ic-line"><use href="#cart-line"/></svg><svg class="ic-fill"><use href="#cart-fill"/></svg><span class="count">0</span></button></div>
       <div class="hero-logo" id="heroLogo" role="img" aria-label="Gutty"><svg viewBox="0 0 807.8 139.8"><use href="#gutty"/></svg></div>
       <div class="hero-sub" data-t="tagline"></div>
     </section>
@@ -934,7 +947,7 @@ const T={
 en:{brand:"Gutty",tagline:"Your Key to Gut Comfort",searchCats:"Search the categories",categories:"Categories",allCats:"All categories",category:"CATEGORY",items:n=>n+(n===1?" item":" items"),searchIn:c=>"Search the "+c.toLowerCase(),
   noCats:q=>`No categories match “${q}”.`,noItems:(c,q)=>`No ${c.toLowerCase()} match “${q}”.`,notDesigned:c=>`The ${c} items aren’t in the design yet.<br>Burgers is the fully designed category.`,
   new:"New",soldOut:"Sold out",soldOutCaps:"SOLD OUT",add:"Add",prep:"30 min prep",size:"SIZE",choices:"CHOICES",extras:"EXTRAS",required:"REQUIRED",optional:"OPTIONAL",free:"Free",
-  vat:"Prices include Value Added Tax (VAT)",total:"Total",addToOrder:"Add to order",myOrder:"My order",inOrder:n=>`${n} item${n===1?"":"s"} in order`,clearAll:"Clear all",showWaiter:"Show to waiter",
+  vat:"Prices include Value Added Tax (VAT)",total:"Total",addToOrder:"Add to order",myOrder:"My order",home:"Home",backHome:"Back to Gutty home",inOrder:n=>`${n} item${n===1?"":"s"} in order`,clearAll:"Clear all",showWaiter:"Show to waiter",
   each:"each",sizeL:"Size",choiceL:"Choices",extrasL:"Extras",emptyT:"Your order is empty",emptyS:"Pick something from the menu and it lands here.",ticket:"Order ticket",qrNote:"Show this ticket to your waiter",qrAlt:"QR code of your order",
   done:"Done",sendWa:"Send via WhatsApp",clearQ:"Clear all items?",clearSub:"This removes everything from your order.",cancel:"Cancel",cleared:"Order cleared",added:(q,n)=>`Added ${q>1?q+" × ":""}${n}`,
   reportTitle:"Report a problem",reportSub:"A screenshot of this page will be included in your report",step:(a,b)=>`Step ${a} of ${b}`,writeOwn:"Write my own",continue:"Continue",tellMore:"Tell us more",
@@ -944,7 +957,7 @@ en:{brand:"Gutty",tagline:"Your Key to Gut Comfort",searchCats:"Search the categ
 ar:{brand:"جوتي",tagline:"أكل سريع… بس معدتك هتحبه",searchCats:"ابحث في التصنيفات",categories:"التصنيفات",allCats:"كل التصنيفات",category:"تصنيف",items:n=>n+" صنف",searchIn:c=>"ابحث في "+c,
   noCats:q=>`لا توجد تصنيفات تطابق “${q}”.`,noItems:(c,q)=>`لا توجد أصناف تطابق “${q}”.`,notDesigned:c=>`أصناف ${c} غير موجودة في التصميم بعد.<br>البرجر هو التصنيف المصمَّم بالكامل.`,
   new:"جديد",soldOut:"نفد",soldOutCaps:"نفد",add:"أضف",prep:"30 دقيقة تحضير",size:"الحجم",choices:"الاختيارات",extras:"الإضافات",required:"مطلوب",optional:"اختياري",free:"مجاناً",
-  vat:"الأسعار تشمل ضريبة القيمة المضافة",total:"الإجمالي",addToOrder:"أضف إلى الطلب",myOrder:"طلبي",inOrder:n=>`${n} ${n===1?"صنف":"أصناف"} في الطلب`,clearAll:"مسح الكل",showWaiter:"اعرض على النادل",
+  vat:"الأسعار تشمل ضريبة القيمة المضافة",total:"الإجمالي",addToOrder:"أضف إلى الطلب",myOrder:"طلبي",home:"الرئيسية",backHome:"العودة إلى صفحة Gutty الرئيسية",inOrder:n=>`${n} ${n===1?"صنف":"أصناف"} في الطلب`,clearAll:"مسح الكل",showWaiter:"اعرض على النادل",
   each:"للواحد",sizeL:"الحجم",choiceL:"الاختيار",extrasL:"الإضافات",emptyT:"طلبك فارغ",emptyS:"اختر من المنيو وسيظهر هنا.",ticket:"تذكرة الطلب",qrNote:"اعرض هذه التذكرة على النادل",qrAlt:"رمز QR لطلبك",
   done:"تم",sendWa:"أرسل عبر واتساب",clearQ:"مسح كل الأصناف؟",clearSub:"سيتم حذف كل شيء من طلبك.",cancel:"إلغاء",cleared:"تم مسح الطلب",added:(q,n)=>`تمت إضافة ${q>1?q+" × ":""}${n}`,
   reportTitle:"الإبلاغ عن مشكلة",reportSub:"سيتم إرفاق لقطة شاشة لهذه الصفحة مع البلاغ",step:(a,b)=>`الخطوة ${a} من ${b}`,writeOwn:"اكتب بنفسك",continue:"متابعة",tellMore:"أخبرنا أكثر",
@@ -1307,7 +1320,7 @@ function render(){
   document.body.classList.add("is-desk");
   const y=scrollY;
   root.innerHTML=`
-  <header class="dk-top"><button class="dk-lang locale" type="button"></button>
+  <header class="dk-top"><div class="dk-start"><a class="dk-back" href="../" aria-label="${t("backHome")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>${t("home")}</span></a><button class="dk-lang locale" type="button"></button></div>
     <a class="dk-logo" href="#" aria-label="Gutty"><svg viewBox="0 0 807.8 139.8"><use href="#gutty"/></svg></a>
     <button class="dk-order" id="dkOrder" type="button"><span>${t("myOrder")}</span><span class="n" id="dkN">0</span><span class="amt" id="dkAmt"></span></button></header>
   <section class="dk-hero"><p class="dk-eye">${d("eye")}</p><h1>${d("h1")}</h1><div class="dk-banner"><img src="${IMG.deskhero}" alt=""></div></section>
